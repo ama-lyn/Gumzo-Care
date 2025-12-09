@@ -1,3 +1,4 @@
+"use client";
 import { useState } from 'react';
 import { Phone, MessageCircle, FileText, X, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';

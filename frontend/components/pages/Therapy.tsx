@@ -21,7 +21,7 @@ export default function Therapy() {
       {/* Header */}
       <section className="animate-slide-up">
         <h1 className="font-display text-2xl font-bold text-foreground">
-          Mental Health
+          Mental Health Care
         </h1>
         <p className="text-muted-foreground mt-1">
           Connect with therapists or explore self-care tools

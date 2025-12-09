@@ -1,13 +1,9 @@
 // app/layout.tsx
 import type { ReactNode } from "react";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Providers } from "./providers";
 import { AppShell } from "@/components/layout/AppShell";
 
 import "./globals.css";
-
-const queryClient = new QueryClient();
 
 export const metadata = {
   title: "Gumzo Care",
@@ -17,18 +13,12 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-background min-h-screen">
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <Toaster />
-
-            {/* AppShell wraps all normal pages */}
-            <AppShell>
-              {children}
-            </AppShell>
-
-          </TooltipProvider>
-        </QueryClientProvider>
+      <body className="min-h-screen" style={{ backgroundColor: 'hsl(210 20% 99%)', color: 'hsl(220 20% 10%)' }}>
+        <Providers>
+          <AppShell>
+            {children}
+          </AppShell>
+        </Providers>
       </body>
     </html>
   );

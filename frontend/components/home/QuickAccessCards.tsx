@@ -1,3 +1,4 @@
+"use client";
 import { useRouter } from 'next/navigation';
 import { Brain, Shield, Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
