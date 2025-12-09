@@ -1,5 +1,6 @@
-import { useState } from 'react';
 "use client";
+
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { 
   User, 
@@ -123,16 +124,10 @@ export default function Profile() {
         <div className="bg-card rounded-2xl shadow-card overflow-hidden">
           {settingsItems.map((item, index) => {
             const Icon = item.icon;
+            const hasSwitch = item.label === 'Anonymous Mode' || item.label === 'Notifications';
             
-            return (
-              <button
-                key={index}
-                className={cn(
-                  "w-full flex items-center gap-4 p-4 text-left",
-                  "hover:bg-muted/50 transition-colors",
-                  index !== settingsItems.length - 1 && "border-b border-border"
-                )}
-              >
+            const content = (
+              <>
                 <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
                   <Icon className="w-5 h-5 text-muted-foreground" />
                 </div>
@@ -141,6 +136,29 @@ export default function Profile() {
                   <p className="text-sm text-muted-foreground">{item.description}</p>
                 </div>
                 {item.action}
+              </>
+            );
+            
+            return hasSwitch ? (
+              <div
+                key={index}
+                className={cn(
+                  "w-full flex items-center gap-4 p-4",
+                  index !== settingsItems.length - 1 && "border-b border-border"
+                )}
+              >
+                {content}
+              </div>
+            ) : (
+              <button
+                key={index}
+                className={cn(
+                  "w-full flex items-center gap-4 p-4 text-left",
+                  "hover:bg-muted/50 transition-colors",
+                  index !== settingsItems.length - 1 && "border-b border-border"
+                )}
+              >
+                {content}
               </button>
             );
           })}

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from 'react';
 import { Wind, BookOpen, Scan, Anchor, Moon, Play, X } from 'lucide-react';
 import { selfCareTools } from '@/data/mockData';

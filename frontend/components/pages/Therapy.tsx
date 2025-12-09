@@ -1,3 +1,4 @@
+"use client";
 import { useState } from 'react';
 import { therapists } from '@/data/mockData';
 import { TherapistCard } from '@/components/therapy/TherapistCard';

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Shield } from 'lucide-react';
 import { securityChecklist } from '@/data/mockData';
@@ -70,20 +72,20 @@ export function SecurityChecklist() {
             >
               <AccordionTrigger className="hover:no-underline py-4">
                 <div className="flex items-center gap-3">
-                  <button
+                  <div
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleComplete(item.id);
                     }}
                     className={cn(
-                      "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all",
+                      "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all cursor-pointer",
                       isCompleted 
                         ? "bg-gumzo-green border-gumzo-green" 
                         : "border-muted-foreground"
                     )}
                   >
                     {isCompleted && <Check className="w-4 h-4 text-secondary-foreground" />}
-                  </button>
+                  </div>
                   <span className={cn(
                     "text-sm font-medium text-left",
                     isCompleted && "line-through text-muted-foreground"

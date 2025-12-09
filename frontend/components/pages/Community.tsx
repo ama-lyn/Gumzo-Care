@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from 'react';
 import { supportGroups, resources } from '@/data/mockData';
 import { SOSButton } from '@/components/home/SOSButton';
